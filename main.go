@@ -6517,7 +6517,6 @@ func main() {
 		MinVersion:         tls.VersionTLS12,
 		GetCertificate:     func(chi *tls.ClientHelloInfo) (*tls.Certificate, error) { return &cert, nil },
 		ClientAuth:         tls.NoClientCert,
-		InsecureSkipVerify: true,
 	}
 	server.TLSConfig = tlsConfig
 	fmt.Printf("[*] Start HTTPS server successful, access address https://localhost:%s/%s\n", index_port, login_route)
