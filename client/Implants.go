@@ -1136,17 +1136,6 @@ func send() {
         nonceSize = 12
         tagSize   = 16
     )
-    func SetChaChaKey(k []byte) bool {
-        if len(k) != 32 {
-            return false
-        }
-        v := make([]byte, 32)
-        copy(v, k)
-        keyMutex.Lock()
-        key = v
-        keyMutex.Unlock()
-        return true
-    }
     func loadChaChaKey() (k [32]byte, ok bool) {
         keyMutex.RLock()
         defer keyMutex.RUnlock()
